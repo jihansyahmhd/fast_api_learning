@@ -1,0 +1,31 @@
+from fastapi import FastAPI
+
+app = FastAPI()
+
+
+@app.get("/")
+async def root():
+    return {"message": "dunia maya"}
+
+@app.get("/growUpNumber/{number_print}")
+async def root(number_print:int):
+    result="["
+    for i in range(number_print, -1, -1):
+        result=result+str(i)
+        if(i!=0):
+            result=result+","
+    result=result+"]"
+    return {"result": result}
+
+@app.get("/isMatchIdentity/{words}")
+async def root(words:str):
+    result=True
+    for i in range(len(words)-1):
+        if(words[i]!=words[i+1]):
+            result=False
+    return {"result": result}
+
+@app.get("/alphabetCharacterity/{words}")
+async def root(words:str):
+    sorted_word ="".join(sorted(words))
+    return {"result": sorted_word}
